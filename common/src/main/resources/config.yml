@@ -1,0 +1,48 @@
+# Celeste configuration. Docs: https://github.com/jaredlyon/celeste-updated
+# Whether to check GitHub for a newer build at startup, on reload and every 24 hours (nothing is downloaded)
+check-for-updates: true
+# Whether to spawn shooting stars or not
+shooting-stars-enabled: true
+# Whether to spawn falling stars or not
+falling-stars-enabled: true
+# When to begin spawning shooting and falling stars
+begin-spawning-stars-time: 13000
+# When to stop spawning shooting and falling stars
+end-spawning-stars-time: 23000
+# The average number of shooting stars to create per minute for each world
+shooting-stars-per-minute: 6
+# The minimum y level where a shooting star can spawn
+shooting-stars-min-height: 130
+# The "maximum" y level where a shooting star can spawn
+# Note that shooting stars will always spawn at least 50 blocks above a player which can overrule this limit
+shooting-stars-max-height: 160
+# The average number of falling stars to create per minute for each world
+falling-stars-per-minute: 0.2
+# The maximum distance around a player within which a falling star may spawn
+falling-stars-radius: 75
+# Whether falling stars should play a sound when falling
+falling-stars-sound-enabled: true
+# The volume at which falling star sounds should play
+# Note that this maxes out at 1.0, with anything more increasing range by a factor of ~15 blocks per step
+falling-stars-volume: 6
+# How many ticks a falling star should spark for once it has landed (20 ticks is a second)
+falling-stars-spark-time: 200
+# How many experience points (not levels) to provide from catching a falling star
+falling-stars-experience: 100
+# The possible loot from a falling star, and the weighted chance of each item appearing
+falling-stars-loot:
+  diamond: 60
+  emerald: 20
+  fire_charge: 20
+# Whether to have meteor showers on nights with a new moon, increasing the spawn rates
+new-moon-meteor-shower: true
+# The number of shooting stars to create per minute during meteor showers
+shooting-stars-per-minute-during-meteor-showers: 15
+# The number of falling stars to create per minute during meteor showers
+falling-stars-per-minute-during-meteor-showers: 0.3
+# The message shown to whoever runs /shootingstar
+shooting-stars-summon-text: "Make a wish!"
+# The message shown to whoever runs /fallingstar
+falling-stars-summon-text: "Make a wish!"
+# Log every star and loot drop
+debug: false

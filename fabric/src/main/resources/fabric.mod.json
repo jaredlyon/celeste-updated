@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "celeste",
+  "version": "${version}",
+  "name": "Celeste",
+  "description": "Shooting stars, falling stars and meteor showers. Server-side: vanilla clients can join.",
+  "authors": ["jaredlyon", "Idrees (original Celeste)"],
+  "contact": {
+    "homepage": "https://github.com/jaredlyon/celeste-updated",
+    "sources": "https://github.com/jaredlyon/celeste-updated",
+    "issues": "https://github.com/jaredlyon/celeste-updated/issues"
+  },
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.jaredalyon.celeste.fabric.CelesteMod"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "~${minecraft}",
+    "java": ">=25",
+    "fabric-api": ">=${fabric}"
+  },
+  "suggests": {
+    "fabric-permissions-api-v0": "*"
+  }
+}

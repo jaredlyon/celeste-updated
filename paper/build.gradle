@@ -1,0 +1,18 @@
+dependencies {
+    // Built against the 26.2 API (api-version 26.2), so one jar loads on every 26.2+ Paper/Purpur server.
+    compileOnly 'io.papermc.paper:paper-api:26.2.build.56-alpha'
+    implementation project(':common')
+    bundle project(':common')
+}
+
+processResources {
+    inputs.property 'version', fullVersion
+    filesMatching('plugin.yml') { expand version: fullVersion }
+}
+
+jar {
+    from rootProject.file('LICENSE')
+    from { configurations.bundle.collect { zipTree(it) } }
+    archiveFileName = "Celeste-${version}-paper.jar"
+    destinationDirectory = rootProject.file('target')
+}

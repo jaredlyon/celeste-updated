@@ -1,0 +1,4 @@
+dependencies {
+    // Paper ships SnakeYAML; the Fabric jars bundle it.
+    compileOnly 'org.yaml:snakeyaml:2.2'
+}

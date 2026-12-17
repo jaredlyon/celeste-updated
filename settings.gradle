@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        // Fabric's maven must come first, or the plugin portal serves the wrong Loom marker.
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'celeste-updated'
+
+include ':common'
+include ':paper'
+include ':fabric-26.2'
+include ':fabric-26.3'
+include ':fabric-26.4'
