@@ -114,10 +114,9 @@ public final class CelesteMod implements ModInitializer {
                 .executes(c -> usage(c.getSource(), "/celeste <reload|info>"))
                 .then(Commands.literal("reload").executes(c -> reload(c.getSource())))
                 .then(Commands.literal("info").executes(c -> info(c.getSource()))));
+        // Permissions are checked when the command runs: 26.4 rejects custom requires() predicates at startup.
         for (boolean falling : new boolean[]{false, true}) {
-            String name = falling ? "fallingstar" : "shootingstar";
-            dispatcher.register(Commands.literal(name)
-                    .requires(source -> allowed(source, "celeste." + name))
+            dispatcher.register(Commands.literal(falling ? "fallingstar" : "shootingstar")
                     .executes(c -> summon(c.getSource(), null, falling))
                     .then(Commands.argument("player", Args.word())
                             .executes(c -> summon(c.getSource(), c.getArgument("player", String.class), falling))));
@@ -154,6 +153,10 @@ public final class CelesteMod implements ModInitializer {
     }
 
     private int summon(CommandSourceStack source, String playerName, boolean falling) {
+        if (!allowed(source, falling ? "celeste.fallingstar" : "celeste.shootingstar")) {
+            send(source, "You do not have permission to use this command");
+            return 0;
+        }
         ServerPlayer target;
         if (playerName != null) {
             target = findPlayer(source.getServer(), playerName);
